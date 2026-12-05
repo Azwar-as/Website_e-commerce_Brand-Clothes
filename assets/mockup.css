@@ -1,0 +1,27 @@
+/* Bingkai mockup: bar navigasi, panggung HP, toast. Tidak termasuk desain toko. */
+.mk-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 16px;background:#FAFAF8;border-bottom:1px solid #DADAD5;color:#1A1A1A;font:500 13px/1.4 Inter,system-ui,sans-serif}
+.mk-bar a.mk-home{color:#1A1A1A;font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.mk-bar a.mk-home:hover{text-decoration:underline;color:#000}
+.mk-where{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.mk-group{color:#5C5C58}
+.mk-count{color:#5C5C58;font-variant-numeric:tabular-nums}
+.mk-actions{display:flex;align-items:center;gap:6px}
+.mk-jump{height:36px;max-width:220px;padding:0 8px;border:1px solid #C9C9C4;border-radius:6px;background:#FFF;color:#1A1A1A;font:inherit}
+.mk-bar a.mk-btn{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #C9C9C4;border-radius:6px;background:#FFF;color:#1A1A1A;font-size:18px;text-decoration:none}
+.mk-bar a.mk-btn:hover{background:#F0F0EC;color:#000}
+.mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mk-bar :focus-visible{outline:2px solid #1E4FC2;outline-offset:2px}
+
+body.mk-mobile{background:#E6E6E2}
+body.mk-mobile .mk-stage{padding:28px 16px 72px}
+.mk-caption{max-width:390px;margin:0 auto 16px;color:#4A4A47;font:400 13px/1.5 Inter,system-ui,sans-serif;text-align:center}
+.mk-phone{width:390px;margin:0 auto;border-radius:34px;overflow:hidden;box-shadow:0 0 0 10px #161616,0 24px 60px rgba(0,0,0,.25)}
+@media (max-width:480px){
+  body.mk-mobile .mk-stage{padding:0}
+  .mk-caption{display:none}
+  .mk-phone{border-radius:0;box-shadow:none}
+}
+
+.mk-toast{position:fixed;left:50%;bottom:24px;z-index:100;transform:translate(-50%,16px);max-width:min(92vw,420px);padding:12px 16px;border-radius:8px;background:#1A1A1A;color:#FFF;font:500 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.mk-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.mk-toast{transition:none}}

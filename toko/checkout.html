@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Keranjang &amp; checkout (Toko · Desktop) · Mockup KELAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0D0D}
+a{color:#EDEAE4}a:hover{color:#FFFFFF}
+input::placeholder,textarea::placeholder{color:#8F8F8F}
+:focus-visible{outline:2px solid #F0A060;outline-offset:2px}
+</style>
+<link rel="stylesheet" href="../assets/mockup.css">
+</head>
+<body class="mk-desktop">
+<header class="mk-bar" aria-label="Navigasi mockup">
+<a class="mk-home" href="../index.html">← Panduan mockup</a>
+<span class="mk-where"><span class="mk-group">Toko · Desktop</span><strong>Keranjang &amp; checkout</strong><span class="mk-count">4 / 12</span></span>
+<div class="mk-actions">
+<label class="mk-sr" for="mk-jump">Pindah ke layar</label>
+<select id="mk-jump" class="mk-jump"><optgroup label="Toko · Desktop"><option value="beranda.html">Beranda</option><option value="katalog.html">Katalog produk</option><option value="produk.html">Detail produk</option><option value="checkout.html" selected>Keranjang &amp; checkout</option></optgroup><optgroup label="Toko · Mobile"><option value="../mobile/beranda.html">Beranda</option><option value="../mobile/katalog-filter.html">Katalog + filter</option><option value="../mobile/produk.html">Detail produk</option><option value="../mobile/checkout.html">Checkout</option></optgroup><optgroup label="Admin"><option value="../admin/ringkasan.html">Ringkasan</option><option value="../admin/pesanan.html">Pesanan</option><option value="../admin/produk.html">Produk &amp; stok</option><option value="../admin/tambah-produk.html">Tambah produk</option></optgroup></select>
+<a class="mk-btn" href="produk.html" aria-label="Layar sebelumnya">‹</a>
+<a class="mk-btn" href="../mobile/beranda.html" aria-label="Layar berikutnya">›</a>
+</div>
+</header>
+<div class="mk-stage"><div id="app"></div></div>
+
+<!-- Template layar: {{ nilai }}, <sc-for> untuk perulangan, <sc-if> untuk kondisi. Data ada di class Component di bawah. -->
+<template id="dc-template">
+<div style="background:#0D0D0D;color:#EDEAE4;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5">
+
+<header style="border-bottom:1px solid #262626">
+<div style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<a href="beranda.html" style="font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:0.08em;text-decoration:none">KELAM</a>
+<span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#C9C6C0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Checkout aman</span>
+</div>
+</header>
+
+<main style="max-width:1200px;margin:0 auto;padding:32px 40px 80px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<form style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:40px">
+<div>
+<a href="katalog.html" style="font-size:14px;color:#C9C6C0">← Lanjut belanja</a>
+<h1 style="margin:12px 0 0;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:36px;line-height:1;text-transform:uppercase">Checkout</h1>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+<h2 style="margin:0;font-size:18px;font-weight:600">1. Kontak</h2>
+<span style="font-size:14px;color:#C9C6C0">Sudah punya akun? <a href="#">Masuk</a></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Email<input type="email" placeholder="nama@email.com" style="height:48px;box-sizing:border-box;padding:0 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Nomor WhatsApp<input type="tel" placeholder="08xx xxxx xxxx" style="height:48px;box-sizing:border-box;padding:0 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit"></label>
+</div>
+<span style="font-size:13px;color:#A8A8A8;margin-top:-6px">Status pesanan dan nomor resi dikirim ke WhatsApp. Tidak perlu membuat akun.</span>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:18px;font-weight:600">2. Alamat pengiriman</h2>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Nama penerima<input type="text" style="height:48px;box-sizing:border-box;padding:0 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Kecamatan atau kota<input type="text" placeholder="Ketik minimal 3 huruf, misal: Coblong" style="height:48px;box-sizing:border-box;padding:0 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit"></label>
+<span style="font-size:13px;color:#A8A8A8;margin-top:-6px">Satu kolom pencarian, tidak perlu memilih provinsi, kota, dan kecamatan satu per satu.</span>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Alamat lengkap<textarea rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, patokan" style="box-sizing:border-box;padding:12px 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit;resize:vertical"></textarea></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Kode pos<input type="text" inputmode="numeric" style="height:48px;box-sizing:border-box;padding:0 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Catatan untuk kurir (opsional)<input type="text" style="height:48px;box-sizing:border-box;padding:0 14px;background:#161616;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit"></label>
+</div>
+</section>
+
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend style="padding:0;margin-bottom:16px;font-size:18px;font-weight:600">3. Pengiriman</legend>
+<sc-for list="{{couriers}}" as="c" hint-placeholder-count="3">
+<label style="display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;border-radius:2px;cursor:pointer;border:1px solid {{c.border}};background:{{c.bg}}"><input type="radio" name="kurir" checked="{{c.on}}" onChange="{{c.pick}}" style="width:18px;height:18px;margin:0;accent-color:#EDEAE4"><span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:600">{{c.name}}</span><span style="font-size:13px;color:#A8A8A8">{{c.eta}}</span></span><span style="margin-left:auto;font-weight:600">{{c.price}}</span></label>
+</sc-for>
+</fieldset>
+
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend style="padding:0;margin-bottom:16px;font-size:18px;font-weight:600">4. Pembayaran</legend>
+<sc-for list="{{payments}}" as="m" hint-placeholder-count="3">
+<label style="display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;border-radius:2px;cursor:pointer;border:1px solid {{m.border}};background:{{m.bg}}"><input type="radio" name="bayar" checked="{{m.on}}" onChange="{{m.pick}}" style="width:18px;height:18px;margin:0;accent-color:#EDEAE4"><span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:600">{{m.name}}</span><span style="font-size:13px;color:#A8A8A8">{{m.note}}</span></span></label>
+</sc-for>
+</fieldset>
+</form>
+
+<aside aria-label="Ringkasan pesanan" style="flex:1 1 340px;max-width:420px;background:#141414;border:1px solid #262626;border-radius:4px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:18px;font-weight:600">Ringkasan pesanan (2)</h2>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<div style="display:flex;gap:14px">
+<div style="flex:0 0 72px;aspect-ratio:4/5;border-radius:2px;background:{{it.bg}}"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600">{{it.name}}</span><span style="font-weight:600;white-space:nowrap">{{it.price}}</span></div>
+<span style="font-size:13px;color:#A8A8A8">{{it.variant}}</span>
+<div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+<div style="display:flex;align-items:center;border:1px solid #3A3A3A;border-radius:2px">
+<button type="button" aria-label="Kurangi jumlah" style="width:36px;height:36px;background:transparent;color:#EDEAE4;border:0;font:inherit;cursor:pointer">−</button>
+<span aria-label="Jumlah" style="min-width:24px;text-align:center;font-size:14px">1</span>
+<button type="button" aria-label="Tambah jumlah" style="width:36px;height:36px;background:transparent;color:#EDEAE4;border:0;font:inherit;cursor:pointer">+</button>
+</div>
+<button type="button" style="background:transparent;border:0;color:#C9C6C0;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px">Hapus</button>
+</div>
+</div>
+</div>
+</sc-for>
+
+<div style="display:flex;gap:8px">
+<label for="voucher" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Kode voucher</label>
+<input id="voucher" type="text" placeholder="Kode voucher" style="flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 12px;background:#0D0D0D;border:1px solid #3A3A3A;border-radius:2px;color:#EDEAE4;font:inherit;font-size:14px">
+<button type="button" style="height:44px;padding:0 16px;background:transparent;color:#EDEAE4;border:1px solid #EDEAE4;border-radius:2px;font:inherit;font-weight:600;font-size:14px;cursor:pointer">Pakai</button>
+</div>
+
+<dl style="margin:0;display:flex;flex-direction:column;gap:10px;font-size:14px;padding-top:16px;border-top:1px solid #262626">
+<div style="display:flex;justify-content:space-between"><dt style="color:#C9C6C0">Subtotal</dt><dd style="margin:0">Rp 878.000</dd></div>
+<div style="display:flex;justify-content:space-between"><dt style="color:#C9C6C0">Ongkir ({{courierName}})</dt><dd style="margin:0"><span style="text-decoration:line-through;color:#A8A8A8;margin-right:6px">{{courierPrice}}</span>Gratis</dd></div>
+<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding-top:12px;border-top:1px solid #262626"><dt>Total</dt><dd style="margin:0">Rp 878.000</dd></div>
+</dl>
+<button type="button" style="height:56px;background:#EDEAE4;color:#0D0D0D;border:0;border-radius:2px;font:inherit;font-weight:600;font-size:16px;cursor:pointer">Bayar Rp 878.000</button>
+<span style="font-size:13px;color:#A8A8A8;text-align:center">Dengan membayar, Anda menyetujui <a href="#">syarat &amp; ketentuan</a>.</span>
+</aside>
+</main>
+</div>
+</template>
+
+<script src="../assets/dc-runtime.js"></script>
+<script src="../assets/mockup-nav.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kurir: 0, bayar: 0 };
+  }
+  renderVals() {
+    const opt = (on) => ({ on, border: on ? '#EDEAE4' : '#3A3A3A', bg: on ? '#1A1A1A' : 'transparent' });
+    const C = [
+      { name: 'Reguler', eta: 'Tiba 2–4 hari kerja', price: 'Rp 18.000' },
+      { name: 'Kilat', eta: 'Tiba besok', price: 'Rp 32.000' },
+      { name: 'Ambil di toko', eta: '[Alamat toko client]', price: 'Rp 0' }
+    ];
+    const couriers = C.map((c, i) => ({ ...c, ...opt(this.state.kurir === i), pick: () => this.setState({ kurir: i }) }));
+    const payments = [
+      { name: 'QRIS', note: 'Scan dari aplikasi bank atau e-wallet apa pun' },
+      { name: 'Virtual account', note: 'BCA, Mandiri, BNI, BRI' },
+      { name: 'E-wallet', note: 'GoPay, OVO, DANA, ShopeePay' }
+    ].map((m, i) => ({ ...m, ...opt(this.state.bayar === i), pick: () => this.setState({ bayar: i }) }));
+    const cur = C[this.state.kurir];
+    return {
+      couriers, payments,
+      courierName: cur.name,
+      courierPrice: cur.price,
+      items: [
+        { name: 'Hoodie Noktah', variant: 'Hitam · L', price: 'Rp 589.000', bg: '#1F1F1F' },
+        { name: 'Kaos Sela', variant: 'Broken white · M', price: 'Rp 289.000', bg: '#D8D3C8' }
+      ]
+    };
+  }
+}
+DC.mount(Component);
+</script>
+<noscript><p style="padding:24px;font-family:sans-serif">Mockup ini membutuhkan JavaScript.</p></noscript>
+</body>
+</html>

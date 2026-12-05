@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panduan mockup website KELAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--muted:#55554F;--line:#E2E2DD;--bg:#F7F7F5;--card:#FFFFFF;--accent:#8A4300;--accent-bg:#FFF0E0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:3px}
+a:hover{color:#000}
+:focus-visible{outline:2px solid #1E4FC2;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.01em}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+ul{margin:0;padding-left:20px}
+li+li{margin-top:6px}
+
+.top{background:#0D0D0D;color:#EDEAE4}
+.top .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#A8A8A8}
+.top h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(36px,6vw,64px);text-transform:uppercase;line-height:.98}
+.top p.lead{max-width:640px;font-size:18px;color:#C9C6C0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:2px;font-weight:600;text-decoration:none}
+.btn-light{background:#EDEAE4;color:#0D0D0D}
+.btn-light:hover{color:#0D0D0D;background:#FFFFFF}
+.btn-line{border:1px solid #EDEAE4;color:#EDEAE4}
+.btn-line:hover{color:#FFFFFF;background:#1C1C1C}
+
+.toc{position:sticky;top:0;z-index:10;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line)}
+.toc nav{display:flex;gap:4px 20px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px;font-weight:500}
+.toc a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.toc a:hover{text-decoration:underline}
+
+section{padding:56px 0 8px;scroll-margin-top:56px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.note h3{font-size:16px;margin-bottom:6px}
+.note p{color:var(--muted);font-size:15px}
+
+.group{margin-top:32px}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:16px}
+.group-head p{color:var(--muted);font-size:15px}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+.screen{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.screen a.shot{display:block;background:#E6E6E2;border-bottom:1px solid var(--line)}
+.screen img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.screen .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.screen .num{font-size:13px;color:var(--muted);font-weight:600}
+.screen h3 a{text-decoration:none}
+.screen h3 a:hover{text-decoration:underline}
+.screen p{color:var(--muted);font-size:15px}
+.try{background:#F3F3F0;border-radius:8px;padding:12px 14px;font-size:14px}
+.try strong{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.try ul{padding-left:18px}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.panel h3{margin-bottom:12px}
+.panel li{color:#2E2E2B}
+
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:24px}
+.checklist .panel ul{list-style:none;padding:0}
+.checklist .panel li{display:flex;gap:10px;align-items:flex-start}
+.checklist .panel li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:1.5px solid #8F8F8A;border-radius:3px}
+
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:24px}
+.callout{background:var(--accent-bg);border:1px solid #F0C9A2;border-radius:10px;padding:20px 24px;margin-top:24px}
+.callout p{color:#4A2600}
+.qs{counter-reset:q;list-style:none;padding:0;margin-top:24px;display:grid;gap:12px}
+.qs li{counter-increment:q;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px 16px 60px;position:relative;margin:0}
+.qs li::before{content:counter(q);position:absolute;left:20px;top:16px;width:26px;height:26px;border-radius:13px;background:var(--ink);color:#FFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qs li span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example{margin-top:16px;background:var(--card);border:1px dashed #A8A8A2;border-radius:10px;padding:16px 20px;font-size:15px}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<span class="eyebrow">Mockup website · Versi 1 · 5 Desember 2026</span>
+<h1>Toko online KELAM</h1>
+<p class="lead">Rancangan tampilan toko untuk pembeli dan dashboard untuk admin. Halaman ini menjelaskan isi setiap layar, bagian yang bisa dicoba, dan apa saja yang kami butuhkan dari Anda untuk lanjut ke tahap pembuatan.</p>
+<div class="cta">
+<a class="btn btn-light" href="toko/beranda.html">Mulai dari beranda toko</a>
+<a class="btn btn-line" href="admin/ringkasan.html">Lihat dashboard admin</a>
+</div>
+</div>
+</header>
+
+<div class="toc">
+<div class="wrap">
+<nav aria-label="Isi panduan">
+<a href="#cara">Cara membaca</a>
+<a href="#layar">Isi mockup</a>
+<a href="#prinsip">Prinsip</a>
+<a href="#kebutuhan">Yang kami butuhkan</a>
+<a href="#belum">Belum termasuk</a>
+<a href="#diskusi">Perlu diputuskan</a>
+<a href="#masukan">Cara memberi masukan</a>
+</nav>
+</div>
+</div>
+
+<main class="wrap">
+
+<section id="cara" aria-labelledby="h-cara">
+<h2 id="h-cara">Cara membaca mockup ini</h2>
+<div class="intro">
+<div class="note"><h3>Ini rancangan tampilan</h3><p>Belum terhubung ke sistem apa pun. Pembayaran, ongkir, login, dan stok belum berfungsi sungguhan. Tujuannya menyepakati tampilan dan alur sebelum dibangun.</p></div>
+<div class="note"><h3>Isinya masih contoh</h3><p>Nama brand "KELAM", nama produk, harga, angka penjualan, nama pelanggan, dan ulasan hanya contoh. Kotak abu-abu bergambar siluet baju adalah tempat foto.</p></div>
+<div class="note"><h3>Bar abu-abu di atas setiap layar</h3><p>Bar ini hanya untuk berpindah antar layar mockup dan tidak akan ada di website asli. Gunakan tombol ‹ › atau menu pilihan layar.</p></div>
+<div class="note"><h3>Sebagian bisa diklik</h3><p>Tombol ukuran, filter, pilihan kurir, centang pesanan, dan lainnya bisa dicoba. Link yang halamannya belum dibuat akan memunculkan pesan kecil di bawah layar.</p></div>
+</div>
+</section>
+
+<section id="layar" aria-labelledby="h-layar">
+<h2 id="h-layar">Isi mockup: 12 layar</h2>
+
+<div class="group">
+<div class="group-head"><h3>Toko untuk pembeli · desktop</h3><p>Struktur mengacu pada chambredelavain.com, dengan beberapa perbaikan.</p></div>
+<div class="screens">
+<article class="screen">
+<a class="shot" href="toko/beranda.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/toko-beranda.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 1</span>
+<h3><a href="toko/beranda.html">Beranda</a></h3>
+<p>Pintu masuk toko: memperkenalkan drop terbaru dan mengarahkan pembeli ke produk. Berisi info gratis ongkir, menu, kolom pencarian yang langsung terlihat, banner kampanye, kategori, rilis terbaru, cuplikan lookbook, info layanan, dan pendaftaran email.</p>
+<div class="try"><strong>Coba</strong><ul><li>Klik kategori atau produk untuk masuk ke katalog dan detail produk.</li><li>Klik ikon keranjang untuk ke checkout.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="toko/katalog.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/toko-katalog.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 2</span>
+<h3><a href="toko/katalog.html">Katalog produk</a></h3>
+<p>Mencari dan menyaring produk. Filter koleksi (rilis terbaru, kolaborasi, restock) dipisah dari filter jenis produk. Ukuran yang habis langsung dicoret di kartu produk, dan pembeli selalu tahu berapa produk yang belum ditampilkan.</p>
+<div class="try"><strong>Coba</strong><ul><li>Klik tab koleksi di atas daftar produk.</li><li>Klik tombol ukuran S–XXL di panel kiri.</li><li>Buka pilihan "Urutkan" (5 pilihan).</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="toko/produk.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/toko-produk.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 3</span>
+<h3><a href="toko/produk.html">Detail produk</a></h3>
+<p>Semua yang dibutuhkan untuk memutuskan beli: foto, harga, warna, ukuran beserta sisa stok, tabel ukuran yang langsung terbuka, estimasi kirim, kebijakan tukar ukuran, produk pelengkap, dan ulasan dengan info ukuran yang dibeli.</p>
+<div class="try"><strong>Coba</strong><ul><li>Pilih warna dan ukuran. XL dan XXL habis sehingga tidak bisa dipilih.</li><li>Klik lagi ukuran yang terpilih: tombol berubah menjadi "Pilih ukuran dulu".</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="toko/checkout.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/toko-checkout.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 4</span>
+<h3><a href="toko/checkout.html">Keranjang &amp; checkout</a></h3>
+<p>Checkout dalam satu halaman tanpa wajib membuat akun. Alamat cukup dicari lewat satu kolom kecamatan atau kota, dan status pesanan dikirim ke WhatsApp. Ringkasan pesanan dan voucher ada di samping.</p>
+<div class="try"><strong>Coba</strong><ul><li>Pilih kurir: nama dan ongkir di ringkasan ikut berubah.</li><li>Pilih metode pembayaran.</li></ul></div>
+</div>
+</article>
+</div>
+</div>
+
+<div class="group">
+<div class="group-head"><h3>Toko untuk pembeli · mobile</h3><p>Sebagian besar pembeli akan datang dari HP. Buka layar ini di HP untuk ukuran sebenarnya.</p></div>
+<div class="screens">
+<article class="screen">
+<a class="shot" href="mobile/beranda.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/mobile-beranda.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 5</span>
+<h3><a href="mobile/beranda.html">Beranda</a></h3>
+<p>Kolom pencarian langsung terlihat. Koleksi dan kategori disusun sebagai deretan yang bisa digeser ke samping, sehingga tidak perlu membuka menu.</p>
+<div class="try"><strong>Coba</strong><ul><li>Klik produk untuk ke detail produk mobile.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="mobile/katalog-filter.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/mobile-katalog-filter.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 6</span>
+<h3><a href="mobile/katalog-filter.html">Katalog + filter</a></h3>
+<p>Filter dan urutan muncul dari bawah layar agar mudah dijangkau jempol. Tombol bawah langsung menunjukkan berapa produk yang cocok.</p>
+<div class="try"><strong>Coba</strong><ul><li>Pilih beberapa jenis produk dan ukuran: angka di tombol "Tampilkan … produk" berubah.</li><li>Klik "Reset" untuk menghapus semua pilihan.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="mobile/produk.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/mobile-produk.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 7</span>
+<h3><a href="mobile/produk.html">Detail produk</a></h3>
+<p>Tombol "Tambah ke keranjang" selalu menempel di bawah layar, lengkap dengan harga dan ukuran yang dipilih.</p>
+<div class="try"><strong>Coba</strong><ul><li>Pilih warna dan ukuran.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="mobile/checkout.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/mobile-checkout.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 8</span>
+<h3><a href="mobile/checkout.html">Checkout</a></h3>
+<p>Ringkasan pesanan dilipat di atas agar formulir tidak terlalu panjang. Total dan tombol bayar selalu terlihat di bawah.</p>
+<div class="try"><strong>Coba</strong><ul><li>Pilih kurir dan metode pembayaran.</li><li>Klik "Lihat ringkasan pesanan".</li></ul></div>
+</div>
+</article>
+</div>
+</div>
+
+<div class="group">
+<div class="group-head"><h3>Dashboard admin</h3><p>Untuk tim yang mengelola pesanan, produk, dan stok setiap hari.</p></div>
+<div class="screens">
+<article class="screen">
+<a class="shot" href="admin/ringkasan.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/admin-ringkasan.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 9</span>
+<h3><a href="admin/ringkasan.html">Ringkasan</a></h3>
+<p>Begitu admin masuk, yang tampil pertama adalah pekerjaan hari ini: pesanan yang perlu dikirim, stok menipis, permintaan tukar ukuran, dan pembayaran kedaluwarsa. Di bawahnya ada angka penjualan hari ini, grafik 14 hari, produk terlaris, dan pesanan terbaru.</p>
+<div class="try"><strong>Coba</strong><ul><li>Klik kartu "Perlu dikirim" atau "Stok menipis" untuk langsung ke halaman terkait.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="admin/pesanan.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/admin-pesanan.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 10</span>
+<h3><a href="admin/pesanan.html">Pesanan</a></h3>
+<p>Pesanan dikelompokkan per status beserta jumlahnya, lalu diurutkan menurut batas kirim. Pengiriman kilat diberi tanda. Banyak pesanan bisa diproses sekaligus.</p>
+<div class="try"><strong>Coba</strong><ul><li>Centang beberapa pesanan: muncul bar hitam untuk cetak label dan tandai dikirim sekaligus.</li><li>Centang kotak di judul tabel untuk memilih semua.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="admin/produk.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/admin-produk.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 11</span>
+<h3><a href="admin/produk.html">Produk &amp; stok</a></h3>
+<p>Stok setiap ukuran bisa diketik langsung di tabel tanpa membuka halaman produk. Kotak oranye berarti sisa 3 atau kurang, kotak abu-abu berarti habis.</p>
+<div class="try"><strong>Coba</strong><ul><li>Klik "Stok menipis" untuk hanya menampilkan produk yang perlu diisi ulang.</li><li>Ketik angka di kolom stok.</li></ul></div>
+</div>
+</article>
+<article class="screen">
+<a class="shot" href="admin/tambah-produk.html" tabindex="-1" aria-hidden="true"><img src="assets/preview/admin-tambah-produk.jpg" alt="" width="640" height="400" loading="lazy"></a>
+<div class="body">
+<span class="num">Layar 12</span>
+<h3><a href="admin/tambah-produk.html">Tambah produk</a></h3>
+<p>Satu halaman dengan lima bagian berurutan: foto, informasi dasar, harga dan berat, varian dan stok, lalu kapan produk tampil. Di samping ada pratinjau kartu produk dan daftar hal yang belum diisi.</p>
+<div class="try"><strong>Coba</strong><ul><li>Ubah ukuran yang dijual: tabel stok ikut berubah.</li><li>Pilih "Jadwalkan rilis" untuk drop: muncul kolom tanggal dan jam.</li></ul></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="prinsip" aria-labelledby="h-prinsip">
+<h2 id="h-prinsip">Prinsip yang dipakai</h2>
+<div class="cols">
+<div class="panel">
+<h3>Untuk pembeli: cepat menemukan, yakin membeli</h3>
+<ul>
+<li>Pencarian selalu terlihat, tidak tersembunyi di balik ikon.</li>
+<li>Filter dibagi jelas: koleksi, jenis produk, ukuran, harga, ketersediaan.</li>
+<li>Ukuran habis dan sisa stok terlihat sebelum produk diklik.</li>
+<li>Tabel ukuran dan kebijakan tukar ukuran ada di halaman produk, tidak perlu mencari.</li>
+<li>Checkout satu halaman, tanpa wajib akun, dengan total yang selalu terlihat.</li>
+<li>Tombol utama dibuat besar agar mudah ditekan di HP, dan teks dibuat kontras agar tetap terbaca di luar ruangan.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Untuk admin: yang mendesak tampil duluan</h3>
+<ul>
+<li>Halaman pertama berisi pekerjaan hari ini, bukan sekadar grafik.</li>
+<li>Pekerjaan yang berulang bisa dilakukan sekaligus: cetak label dan tandai dikirim untuk banyak pesanan.</li>
+<li>Stok diubah langsung di tabel. Perubahan stok dalam jumlah besar bisa lewat Excel.</li>
+<li>Status memakai warna dan tulisan, sehingga tetap terbaca oleh orang yang sulit membedakan warna.</li>
+<li>Produk drop bisa dijadwalkan tampil otomatis pada jam rilis.</li>
+<li>Tema terang dengan huruf jelas agar nyaman dipakai berjam-jam.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="kebutuhan" aria-labelledby="h-kebutuhan">
+<h2 id="h-kebutuhan">Yang kami butuhkan dari Anda</h2>
+<p style="margin-top:12px;color:var(--muted);max-width:720px">Daftar ini dipakai untuk mengganti isi contoh dengan isi asli dan menyiapkan sistem di balik layar. Tidak harus lengkap sekaligus. Logo, foto, dan data produk paling dibutuhkan lebih dulu.</p>
+<div class="checklist">
+<div class="panel">
+<h3>Identitas brand</h3>
+<ul>
+<li>Logo dalam format SVG, atau PNG berlatar transparan</li>
+<li>Warna dan font brand, jika sudah ada panduannya</li>
+<li>Satu atau dua kalimat tentang brand untuk footer dan halaman Tentang kami</li>
+<li>Akun media sosial yang ingin ditautkan</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Foto</h3>
+<ul>
+<li>Foto produk 3–5 per warna, rasio 4:5, lebar minimal 1200 px, dengan latar yang seragam</li>
+<li>Foto kampanye untuk banner beranda (desktop dan HP)</li>
+<li>Foto lookbook beserta daftar produk yang dipakai di setiap foto</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Data produk</h3>
+<ul>
+<li>Nama, harga, deskripsi, bahan, dan cara perawatan</li>
+<li>Warna, ukuran, dan stok awal per ukuran</li>
+<li>Berat setiap produk untuk menghitung ongkir</li>
+<li>Tabel ukuran per jenis produk, misalnya lebar dada, panjang badan, dan panjang lengan</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Kebijakan toko</h3>
+<ul>
+<li>Syarat gratis ongkir (minimal belanja, wilayah)</li>
+<li>Aturan tukar ukuran dan pengembalian: batas hari, kondisi barang, siapa yang menanggung ongkir</li>
+<li>Nomor WhatsApp layanan pelanggan dan jam operasionalnya</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Pengiriman &amp; pembayaran</h3>
+<ul>
+<li>Alamat asal pengiriman atau gudang</li>
+<li>Kurir yang ingin dipakai, dan apakah ada toko fisik untuk ambil sendiri</li>
+<li>Penyedia payment gateway, jika sudah punya akun</li>
+<li>Metode pembayaran yang ingin disediakan</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Tim &amp; domain</h3>
+<ul>
+<li>Siapa saja yang akan memakai dashboard admin</li>
+<li>Apakah perlu hak akses berbeda, misalnya staf gudang hanya bisa melihat pesanan</li>
+<li>Nama domain yang diinginkan</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="belum" aria-labelledby="h-belum">
+<h2 id="h-belum">Belum termasuk mockup ini</h2>
+<div class="split">
+<div class="panel">
+<h3>Halaman yang belum dibuat</h3>
+<ul>
+<li>Toko: Tentang kami, Lookbook, Arsip, hasil pencarian, akun dan riwayat pesanan, lacak pesanan, halaman menunggu pembayaran dan pesanan berhasil</li>
+<li>Admin: detail satu pesanan, pelanggan, voucher dan promo, konten toko (banner dan lookbook), laporan, pengaturan</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Fungsi yang dikerjakan saat pembuatan</h3>
+<ul>
+<li>Pembayaran lewat payment gateway dan verifikasi otomatis</li>
+<li>Ongkir otomatis berdasarkan alamat dan berat</li>
+<li>Notifikasi pesanan dan resi lewat WhatsApp</li>
+<li>Cetak label pengiriman dan input resi</li>
+<li>Rilis produk terjadwal, serta ubah stok lewat Excel</li>
+<li>Login admin dan hak akses</li>
+</ul>
+</div>
+</div>
+<div class="callout"><p>Beberapa hal di mockup, seperti "pesan sebelum 15.00 dikirim hari ini", pilihan kurir, dan daftar metode pembayaran, masih asumsi. Mohon dikoreksi jika tidak sesuai dengan cara kerja toko Anda.</p></div>
+</section>
+
+<section id="diskusi" aria-labelledby="h-diskusi">
+<h2 id="h-diskusi">Perlu diputuskan bersama</h2>
+<ol class="qs">
+<li>Apakah pembeli boleh checkout tanpa membuat akun?<span>Mockup memakai checkout tanpa akun. Survei Baymard Institute terhadap pembeli online di Amerika Serikat menemukan 18% pernah membatalkan belanja karena diminta membuat akun.</span></li>
+<li>Apakah sisa stok ditampilkan ke pembeli, seperti "Sisa 2"?<span>Membantu pembeli memutuskan, tetapi memperlihatkan jumlah stok Anda.</span></li>
+<li>Untuk drop, apakah perlu hitung mundur sebelum rilis dan batas pembelian per orang?</li>
+<li>Apakah ada toko fisik untuk pilihan "Ambil di toko"?</li>
+<li>Apakah ulasan pembeli ditampilkan di halaman produk?<span>Situs referensi menampilkan rating, jadi mockup ini juga memasukkannya.</span></li>
+<li>Apakah website cukup berbahasa Indonesia dengan mata uang Rupiah, atau perlu bahasa Inggris juga?</li>
+</ol>
+</section>
+
+<section id="masukan" aria-labelledby="h-masukan">
+<h2 id="h-masukan">Cara memberi masukan</h2>
+<p style="margin-top:12px;max-width:720px">Sebutkan nama layar (tertulis di bar abu-abu atas), bagian yang dimaksud, dan perubahan yang diinginkan. Tangkapan layar dengan coretan juga sangat membantu.</p>
+<div class="example"><strong>Contoh:</strong> "Detail produk (desktop), tabel ukuran: tambahkan kolom lingkar pinggang untuk celana."</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">Mockup versi 1 · 5 Desember 2026 · Hanya untuk ditinjau, bukan website yang sedang beroperasi.</div>
+</footer>
+</body>
+</html>

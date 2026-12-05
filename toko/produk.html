@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detail produk (Toko · Desktop) · Mockup KELAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0D0D}
+a{color:#EDEAE4;text-decoration:none}a:hover{color:#FFFFFF;text-decoration:underline}
+:focus-visible{outline:2px solid #F0A060;outline-offset:2px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #262626}
+</style>
+<link rel="stylesheet" href="../assets/mockup.css">
+</head>
+<body class="mk-desktop">
+<header class="mk-bar" aria-label="Navigasi mockup">
+<a class="mk-home" href="../index.html">← Panduan mockup</a>
+<span class="mk-where"><span class="mk-group">Toko · Desktop</span><strong>Detail produk</strong><span class="mk-count">3 / 12</span></span>
+<div class="mk-actions">
+<label class="mk-sr" for="mk-jump">Pindah ke layar</label>
+<select id="mk-jump" class="mk-jump"><optgroup label="Toko · Desktop"><option value="beranda.html">Beranda</option><option value="katalog.html">Katalog produk</option><option value="produk.html" selected>Detail produk</option><option value="checkout.html">Keranjang &amp; checkout</option></optgroup><optgroup label="Toko · Mobile"><option value="../mobile/beranda.html">Beranda</option><option value="../mobile/katalog-filter.html">Katalog + filter</option><option value="../mobile/produk.html">Detail produk</option><option value="../mobile/checkout.html">Checkout</option></optgroup><optgroup label="Admin"><option value="../admin/ringkasan.html">Ringkasan</option><option value="../admin/pesanan.html">Pesanan</option><option value="../admin/produk.html">Produk &amp; stok</option><option value="../admin/tambah-produk.html">Tambah produk</option></optgroup></select>
+<a class="mk-btn" href="katalog.html" aria-label="Layar sebelumnya">‹</a>
+<a class="mk-btn" href="checkout.html" aria-label="Layar berikutnya">›</a>
+</div>
+</header>
+<div class="mk-stage"><div id="app"></div></div>
+
+<!-- Template layar: {{ nilai }}, <sc-for> untuk perulangan, <sc-if> untuk kondisi. Data ada di class Component di bawah. -->
+<template id="dc-template">
+<div style="background:#0D0D0D;color:#EDEAE4;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5">
+
+<header style="border-bottom:1px solid #262626">
+<div style="max-width:1360px;margin:0 auto;padding:12px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;min-height:44px">
+<a href="beranda.html" style="font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:0.08em">KELAM</a>
+<nav aria-label="Menu utama" style="display:flex;flex-wrap:wrap;gap:8px 32px;font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase">
+<a href="katalog.html">Belanja</a><a href="katalog.html">Koleksi</a><a href="beranda.html#lookbook">Lookbook</a><a href="#">Tentang kami</a>
+</nav>
+<div style="display:flex;align-items:center;gap:8px">
+<a href="#" aria-label="Cari produk" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></a>
+<a href="#" aria-label="Akun dan pesanan saya" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></a>
+<a href="checkout.html" aria-label="Keranjang, 2 barang" style="position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#F0A060;color:#0D0D0D;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">2</span></a>
+</div>
+</div>
+</header>
+
+<main style="max-width:1360px;margin:0 auto;padding:20px 40px 80px">
+<nav aria-label="Breadcrumb" style="font-size:13px;color:#A8A8A8;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px"><a href="beranda.html" style="color:#A8A8A8">Beranda</a><span aria-hidden="true">/</span><a href="katalog.html" style="color:#A8A8A8">Hoodie &amp; sweater</a><span aria-hidden="true">/</span><span>Hoodie Noktah</span></nav>
+
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 560px;min-width:0;display:flex;gap:12px">
+<div style="display:flex;flex-direction:column;gap:12px;flex:0 0 72px">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="5">
+<button aria-label="{{t.label}}" style="width:72px;aspect-ratio:4/5;padding:0;border-radius:2px;cursor:pointer;background:{{t.bg}};border:1px solid {{t.border}}"></button>
+</sc-for>
+</div>
+<div style="position:relative;flex:1;aspect-ratio:4/5;background:#1F1F1F;border-radius:4px;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 100 100" width="62%" fill="none" stroke="#5A5A5A" stroke-width="0.9" stroke-linejoin="round" aria-hidden="true"><path d="M38 22 Q50 6 62 22 L78 28 L90 72 L80 74 L72 48 L72 86 L28 86 L28 48 L20 74 L10 72 L22 28 Z M38 22 Q50 36 62 22 M50 30 L50 52"></path></svg>
+<span style="position:absolute;left:16px;bottom:16px;font-size:12px;color:#A8A8A8;letter-spacing:0.08em;text-transform:uppercase">Foto produk 1/5 · klik untuk perbesar</span>
+</div>
+</div>
+
+<div style="flex:1 1 420px;max-width:560px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;padding:4px 10px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;background:#EDEAE4;color:#0D0D0D;border-radius:2px">Baru · Drop 07</span>
+<h1 style="margin:0;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:40px;line-height:1.05;text-transform:uppercase">Hoodie Noktah</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px">
+<span style="font-size:22px;font-weight:600">Rp 589.000</span>
+<a href="#ulasan" style="font-size:14px;color:#C9C6C0;text-decoration:underline">★ 4,9 · 32 ulasan</a>
+</div>
+</div>
+
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="padding:0;margin-bottom:10px;font-size:14px"><span style="color:#A8A8A8">Warna:</span> <strong>{{colorName}}</strong></legend>
+<div style="display:flex;gap:8px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="3">
+<button aria-label="{{c.name}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="width:44px;height:44px;border-radius:22px;padding:4px;background:transparent;cursor:pointer;border:2px solid {{c.ring}}"><span style="display:block;width:100%;height:100%;border-radius:50%;background:{{c.hex}};border:1px solid #444444;box-sizing:border-box"></span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="padding:0;font-size:14px;float:left;margin-bottom:10px"><span style="color:#A8A8A8">Ukuran:</span> <strong>{{sizeName}}</strong></legend>
+<a href="#panduan" style="float:right;font-size:14px;text-decoration:underline">Panduan ukuran</a>
+<div style="clear:both;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+<sc-for list="{{sizes}}" as="s" hint-placeholder-count="5">
+<button aria-pressed="{{s.on}}" disabled="{{s.out}}" onClick="{{s.pick}}" style="height:52px;font:inherit;font-weight:600;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;cursor:{{s.cursor}};background:{{s.bg}};color:{{s.fg}};border:1px solid {{s.border}};text-decoration:{{s.deco}}">{{s.label}}<span style="font-size:11px;font-weight:500;color:{{s.noteFg}};text-decoration:none">{{s.note}}</span></button>
+</sc-for>
+</div>
+<p style="margin:10px 0 0;font-size:14px;color:#C9C6C0">Ukuran XL dan XXL habis. <a href="#" style="text-decoration:underline">Kabari saya saat restock</a></p>
+</fieldset>
+
+<div style="display:flex;gap:12px">
+<sc-if value="{{hasSize}}" hint-placeholder-val="{{true}}">
+<a href="checkout.html" style="flex:1;height:56px;display:flex;align-items:center;justify-content:center;background:#EDEAE4;color:#0D0D0D;font-weight:600;font-size:16px;border-radius:2px;text-decoration:none">Tambah ke keranjang · {{sizeName}}</a>
+</sc-if>
+<sc-if value="{{noSize}}" hint-placeholder-val="{{false}}">
+<button disabled style="flex:1;height:56px;background:#262626;color:#A8A8A8;border:0;font:inherit;font-weight:600;font-size:16px;border-radius:2px">Pilih ukuran dulu</button>
+</sc-if>
+<button aria-label="Simpan ke wishlist" style="width:56px;height:56px;flex:none;background:transparent;color:#EDEAE4;border:1px solid #444444;border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</div>
+
+<ul style="margin:0;padding:16px 0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#C9C6C0;border-top:1px solid #262626;border-bottom:1px solid #262626">
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EDEAE4" stroke-width="1.6" aria-hidden="true" style="flex:none"><path d="M3 6h11v10H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>Pesan sebelum 15.00 WIB, dikirim hari ini (hari kerja)</li>
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EDEAE4" stroke-width="1.6" aria-hidden="true" style="flex:none"><path d="M4 9h13l-3-3"></path><path d="M20 15H7l3 3"></path></svg>Ukuran tidak pas? Tukar gratis dalam 7 hari</li>
+</ul>
+
+<div style="display:flex;flex-direction:column">
+<details open style="border-bottom:1px solid #262626;padding:14px 0">
+<summary style="font-weight:600;min-height:28px">Deskripsi</summary>
+<p style="margin:10px 0 0;color:#C9C6C0;font-size:14px">[Deskripsi produk dari client: potongan, detail jahitan, dan cerita di balik desain.] Model memakai ukuran L, tinggi 178 cm.</p>
+</details>
+<details id="panduan" open style="border-bottom:1px solid #262626;padding:14px 0">
+<summary style="font-weight:600;min-height:28px">Panduan ukuran</summary>
+<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px">
+<caption style="caption-side:bottom;text-align:left;padding-top:8px;font-size:12px;color:#A8A8A8">Dalam cm, diukur saat produk diletakkan rata. Angka contoh.</caption>
+<thead><tr style="color:#A8A8A8"><th scope="col">Ukuran</th><th scope="col">Lebar dada</th><th scope="col">Panjang badan</th><th scope="col">Panjang lengan</th></tr></thead>
+<tbody><tr><td>S</td><td>54</td><td>68</td><td>58</td></tr><tr><td>M</td><td>57</td><td>70</td><td>60</td></tr><tr style="background:#1A1A1A"><td><strong>L</strong></td><td>60</td><td>72</td><td>62</td></tr><tr><td>XL</td><td>63</td><td>74</td><td>63</td></tr><tr><td>XXL</td><td>66</td><td>76</td><td>64</td></tr></tbody>
+</table>
+</details>
+<details style="border-bottom:1px solid #262626;padding:14px 0">
+<summary style="font-weight:600;min-height:28px">Bahan &amp; perawatan</summary>
+</details>
+<details style="border-bottom:1px solid #262626;padding:14px 0">
+<summary style="font-weight:600;min-height:28px">Pengiriman &amp; pengembalian</summary>
+</details>
+</div>
+</div>
+</div>
+
+<section style="margin-top:96px">
+<h2 style="margin:0 0 24px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:24px;text-transform:uppercase">Lengkapi tampilannya</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="4">
+<a href="produk.html" style="display:flex;flex-direction:column;gap:8px;text-decoration:none">
+<div style="aspect-ratio:4/5;background:{{p.bg}};border-radius:4px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="58%" fill="none" stroke="{{p.stroke}}" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-weight:600">{{p.name}}</span><span style="font-weight:600;white-space:nowrap">{{p.price}}</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="ulasan" style="margin-top:96px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:0 1 280px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:24px;text-transform:uppercase">Ulasan</h2>
+<span style="font-size:40px;font-weight:700;line-height:1.1">4,9</span>
+<span style="color:#C9C6C0;font-size:14px">dari 32 ulasan</span>
+<div style="margin-top:12px;font-size:14px;color:#C9C6C0">Kesesuaian ukuran</div>
+<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:#262626"><div style="width:12%;background:#8F8F8F"></div><div style="width:78%;background:#EDEAE4"></div><div style="width:10%;background:#8F8F8F"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#A8A8A8"><span>Kecil</span><span>Pas (78%)</span><span>Besar</span></div>
+</div>
+<div style="flex:1 1 480px;display:flex;flex-direction:column">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="2">
+<article style="padding:20px 0;border-bottom:1px solid #262626;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline"><strong>{{r.name}}</strong><span style="font-size:13px;color:#A8A8A8">{{r.meta}}</span></div>
+<p style="margin:0;color:#C9C6C0;font-size:14px">{{r.text}}</p>
+</article>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="border-top:1px solid #262626">
+<div style="max-width:1360px;margin:0 auto;padding:24px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;color:#A8A8A8;font-size:13px">
+<span>© 2026 KELAM</span><a href="#" style="color:#A8A8A8">Panduan ukuran</a><a href="#" style="color:#A8A8A8">Lacak pesanan</a><a href="#" style="color:#A8A8A8">Tukar &amp; pengembalian</a>
+</div>
+</footer>
+</div>
+</template>
+
+<script src="../assets/dc-runtime.js"></script>
+<script src="../assets/mockup-nav.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { size: 'L', color: 'Hitam' };
+  }
+  renderVals() {
+    const W = '#EDEAE4';
+    const stock = { S: 8, M: 5, L: 2, XL: 0, XXL: 0 };
+    const sizes = Object.keys(stock).map((label) => {
+      const n = stock[label], out = n === 0, on = this.state.size === label;
+      return {
+        label, on, out,
+        note: out ? 'Habis' : (n <= 3 ? 'Sisa ' + n : ''),
+        noteFg: out ? '#A8A8A8' : (on ? '#8A4A12' : '#F0A060'),
+        bg: on ? W : 'transparent',
+        fg: out ? '#858585' : (on ? '#0D0D0D' : W),
+        border: on ? W : (out ? '#262626' : '#444444'),
+        deco: out ? 'line-through' : 'none',
+        cursor: out ? 'not-allowed' : 'pointer',
+        pick: () => { if (!out) this.setState({ size: on ? null : label }); }
+      };
+    });
+    const colors = [['Hitam', '#151515'], ['Broken white', '#D8D3C8'], ['Abu arang', '#454543']].map(([name, hex]) => {
+      const on = this.state.color === name;
+      return { name, hex, on, ring: on ? W : 'transparent', pick: () => this.setState({ color: name }) };
+    });
+    const thumbs = ['#1F1F1F', '#262626', '#2C2C2C', '#1A1A1A', '#333333'].map((bg, i) => ({
+      bg, label: 'Lihat foto ' + (i + 1), border: i === 0 ? W : 'transparent'
+    }));
+    const D = {
+      pants: 'M30 14 L70 14 L74 86 L56 86 L50 40 L44 86 L26 86 Z M30 22 L70 22',
+      tee: 'M36 20 L22 26 L12 40 L22 46 L28 41 L28 84 L72 84 L72 41 L78 46 L88 40 L78 26 L64 20 Q50 30 36 20 Z',
+      cap: 'M24 62 Q24 32 50 32 Q76 32 76 62 Z M50 32 L50 62 M76 62 L94 64 Q92 70 76 68',
+      jacket: 'M37 18 L22 24 L12 74 L22 76 L28 46 L28 86 L72 86 L72 46 L78 76 L88 74 L78 24 L63 18 L50 28 Z M50 28 L50 86'
+    };
+    return {
+      sizes, colors, thumbs,
+      sizeName: this.state.size || 'belum dipilih',
+      colorName: this.state.color,
+      hasSize: !!this.state.size,
+      noSize: !this.state.size,
+      related: [
+        { name: 'Celana Lebar Lindap', price: 'Rp 459.000', bg: '#2A2927', stroke: '#5F5D59', d: D.pants },
+        { name: 'Kaos Sela', price: 'Rp 289.000', bg: '#D8D3C8', stroke: '#8C877C', d: D.tee },
+        { name: 'Topi Bara', price: 'Rp 249.000', bg: '#1A1A1A', stroke: '#555555', d: D.cap },
+        { name: 'Jaket Kerja Arang', price: 'Rp 699.000', bg: '#454543', stroke: '#7A7A77', d: D.jacket }
+      ],
+      reviews: [
+        { name: '[Nama pembeli]', meta: '★★★★★ · Beli ukuran L · Tinggi 172 cm, berat 65 kg · Pas', text: '[Contoh ulasan] Bahannya tebal, ukuran sesuai tabel.' },
+        { name: '[Nama pembeli]', meta: '★★★★☆ · Beli ukuran M · Tinggi 165 cm · Sedikit besar', text: '[Contoh ulasan] Potongannya oversized, kalau suka pas badan pilih satu ukuran lebih kecil.' }
+      ]
+    };
+  }
+}
+DC.mount(Component);
+</script>
+<noscript><p style="padding:24px;font-family:sans-serif">Mockup ini membutuhkan JavaScript.</p></noscript>
+</body>
+</html>

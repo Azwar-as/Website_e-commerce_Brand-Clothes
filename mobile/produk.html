@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detail produk (Toko · Mobile) · Mockup KELAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0D0D}
+a{color:#EDEAE4}
+:focus-visible{outline:2px solid #F0A060;outline-offset:2px}
+</style>
+<link rel="stylesheet" href="../assets/mockup.css">
+</head>
+<body class="mk-mobile">
+<header class="mk-bar" aria-label="Navigasi mockup">
+<a class="mk-home" href="../index.html">← Panduan mockup</a>
+<span class="mk-where"><span class="mk-group">Toko · Mobile</span><strong>Detail produk</strong><span class="mk-count">7 / 12</span></span>
+<div class="mk-actions">
+<label class="mk-sr" for="mk-jump">Pindah ke layar</label>
+<select id="mk-jump" class="mk-jump"><optgroup label="Toko · Desktop"><option value="../toko/beranda.html">Beranda</option><option value="../toko/katalog.html">Katalog produk</option><option value="../toko/produk.html">Detail produk</option><option value="../toko/checkout.html">Keranjang &amp; checkout</option></optgroup><optgroup label="Toko · Mobile"><option value="beranda.html">Beranda</option><option value="katalog-filter.html">Katalog + filter</option><option value="produk.html" selected>Detail produk</option><option value="checkout.html">Checkout</option></optgroup><optgroup label="Admin"><option value="../admin/ringkasan.html">Ringkasan</option><option value="../admin/pesanan.html">Pesanan</option><option value="../admin/produk.html">Produk &amp; stok</option><option value="../admin/tambah-produk.html">Tambah produk</option></optgroup></select>
+<a class="mk-btn" href="katalog-filter.html" aria-label="Layar sebelumnya">‹</a>
+<a class="mk-btn" href="checkout.html" aria-label="Layar berikutnya">›</a>
+</div>
+</header>
+<div class="mk-stage">
+<p class="mk-caption">Tampilan mobile, lebar 390 px. Buka alamat ini di HP untuk melihat ukuran sebenarnya.</p>
+<div class="mk-phone"><div id="app"></div></div>
+</div>
+
+<!-- Template layar: {{ nilai }}, <sc-for> untuk perulangan, <sc-if> untuk kondisi. Data ada di class Component di bawah. -->
+<template id="dc-template">
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#0D0D0D;color:#EDEAE4;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45">
+
+<div style="position:relative;height:400px;background:#1F1F1F;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 100 100" width="64%" fill="none" stroke="#5A5A5A" stroke-width="0.9" stroke-linejoin="round" aria-hidden="true"><path d="M38 22 Q50 6 62 22 L78 28 L90 72 L80 74 L72 48 L72 86 L28 86 L28 48 L20 74 L10 72 L22 28 Z M38 22 Q50 36 62 22 M50 30 L50 52"></path></svg>
+<a href="katalog-filter.html" aria-label="Kembali" style="position:absolute;top:8px;left:8px;width:44px;height:44px;border-radius:22px;background:rgba(13,13,13,0.7);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EDEAE4" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<a href="checkout.html" aria-label="Keranjang, 2 barang" style="position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:22px;background:rgba(13,13,13,0.7);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EDEAE4" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></a>
+<span style="position:absolute;right:12px;bottom:12px;padding:2px 10px;border-radius:12px;background:rgba(13,13,13,0.7);font-size:12px">1 / 5</span>
+<span style="position:absolute;left:12px;bottom:12px;font-size:11px;color:#A8A8A8;letter-spacing:0.08em;text-transform:uppercase">Geser untuk foto lain</span>
+</div>
+
+<div style="padding:16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="align-self:flex-start;padding:2px 8px;font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;background:#EDEAE4;color:#0D0D0D;border-radius:2px">Baru · Drop 07</span>
+<h1 style="margin:4px 0 0;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:26px;line-height:1.05;text-transform:uppercase">Hoodie Noktah</h1>
+<div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:18px;font-weight:600">Rp 589.000</span><a href="#" style="font-size:13px;color:#C9C6C0">★ 4,9 · 32 ulasan</a></div>
+</div>
+
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="padding:0;margin-bottom:6px;font-size:14px"><span style="color:#A8A8A8">Warna:</span> <strong>{{colorName}}</strong></legend>
+<div style="display:flex;gap:6px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="3">
+<button aria-label="{{c.name}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="width:44px;height:44px;border-radius:22px;padding:4px;background:transparent;cursor:pointer;border:2px solid {{c.ring}}"><span style="display:block;width:100%;height:100%;border-radius:50%;background:{{c.hex}};border:1px solid #444444;box-sizing:border-box"></span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="padding:0;margin-bottom:8px;font-size:14px;float:left"><span style="color:#A8A8A8">Ukuran:</span> <strong>{{sizeName}}</strong></legend>
+<a href="#" style="float:right;font-size:14px">Panduan ukuran</a>
+<div style="clear:both;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+<sc-for list="{{sizes}}" as="s" hint-placeholder-count="5">
+<button aria-pressed="{{s.on}}" disabled="{{s.out}}" onClick="{{s.pick}}" style="height:52px;font:inherit;font-weight:600;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;cursor:{{s.cursor}};background:{{s.bg}};color:{{s.fg}};border:1px solid {{s.border}};text-decoration:{{s.deco}}">{{s.label}}<span style="font-size:10px;font-weight:500;color:{{s.noteFg}};text-decoration:none">{{s.note}}</span></button>
+</sc-for>
+</div>
+<p style="margin:8px 0 0;font-size:13px;color:#C9C6C0">XL dan XXL habis. <a href="#">Kabari saya saat restock</a></p>
+</fieldset>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 24px;background:#0D0D0D;border-top:1px solid #262626;display:flex;align-items:center;gap:12px">
+<div style="display:flex;flex-direction:column;line-height:1.25;flex:none"><span style="font-weight:600">Rp 589.000</span><span style="font-size:12px;color:#A8A8A8">Ukuran {{sizeName}}</span></div>
+<sc-if value="{{hasSize}}" hint-placeholder-val="{{true}}">
+<a href="checkout.html" style="flex:1;height:52px;display:flex;align-items:center;justify-content:center;background:#EDEAE4;color:#0D0D0D;font-weight:600;border-radius:2px;text-decoration:none">Tambah ke keranjang</a>
+</sc-if>
+<sc-if value="{{noSize}}" hint-placeholder-val="{{false}}">
+<button disabled style="flex:1;height:52px;background:#262626;color:#A8A8A8;border:0;font:inherit;font-weight:600;border-radius:2px">Pilih ukuran dulu</button>
+</sc-if>
+</div>
+</div>
+</template>
+
+<script src="../assets/dc-runtime.js"></script>
+<script src="../assets/mockup-nav.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { size: 'L', color: 'Hitam' };
+  }
+  renderVals() {
+    const W = '#EDEAE4';
+    const stock = { S: 8, M: 5, L: 2, XL: 0, XXL: 0 };
+    const sizes = Object.keys(stock).map((label) => {
+      const n = stock[label], out = n === 0, on = this.state.size === label;
+      return {
+        label, on, out,
+        note: out ? 'Habis' : (n <= 3 ? 'Sisa ' + n : ''),
+        noteFg: out ? '#A8A8A8' : (on ? '#8A4A12' : '#F0A060'),
+        bg: on ? W : 'transparent',
+        fg: out ? '#858585' : (on ? '#0D0D0D' : W),
+        border: on ? W : (out ? '#262626' : '#444444'),
+        deco: out ? 'line-through' : 'none',
+        cursor: out ? 'not-allowed' : 'pointer',
+        pick: () => { if (!out) this.setState({ size: on ? null : label }); }
+      };
+    });
+    const colors = [['Hitam', '#151515'], ['Broken white', '#D8D3C8'], ['Abu arang', '#454543']].map(([name, hex]) => {
+      const on = this.state.color === name;
+      return { name, hex, on, ring: on ? W : 'transparent', pick: () => this.setState({ color: name }) };
+    });
+    return {
+      sizes, colors,
+      sizeName: this.state.size || 'belum dipilih',
+      colorName: this.state.color,
+      hasSize: !!this.state.size,
+      noSize: !this.state.size
+    };
+  }
+}
+DC.mount(Component);
+</script>
+<noscript><p style="padding:24px;font-family:sans-serif">Mockup ini membutuhkan JavaScript.</p></noscript>
+</body>
+</html>
